@@ -3,12 +3,12 @@
 ## For line 168
 Line 168 is included in the method below.
 ```
-public void onDetach() {
-    setOnRefreshListener(null);
-    Log.d("Tag", "Trigger: ----------onDetach---------- By Evan");
-    mContainerActivity = null;
-    super.onDetach();
-}
+    public void onDetach() {
+        setOnRefreshListener(null);
+        Log.d("Tag", "Trigger: ----------onDetach---------- By Evan");
+        mContainerActivity = null;
+        super.onDetach();
+    }
 ```
 First, I added a log message to know if this line was triggered. Then I looked into the code, realized that this function was mainly for free the app, mostly was triggered when the page was destroyed or the file was detached. So I tried some action would cause similar things, like select some items first, trying to move them and cancel this whole action, this line will be trigger in this situation.
 
@@ -19,17 +19,17 @@ First, I added a log message to know if this line was triggered. Then I looked i
 ## For line 535 and 252
 Line 535 is included in the method below.
 ```
-private void setChoiceModeAsMultipleModal(Bundle savedInstanceState) {
-    Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModalOutside---------- By Tom");
-    setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
-    mMultiChoiceModeListener = new MultiChoiceModeListener();
-    if (savedInstanceState != null) {
-        mMultiChoiceModeListener.loadStateFrom(savedInstanceState);
-        Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");
+    private void setChoiceModeAsMultipleModal(Bundle savedInstanceState) {
+        Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModalOutside---------- By Tom");
+        setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
+        mMultiChoiceModeListener = new MultiChoiceModeListener();
+        if (savedInstanceState != null) {
+            mMultiChoiceModeListener.loadStateFrom(savedInstanceState);
+            Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");
+        }
+        setMultiChoiceModeListener(mMultiChoiceModeListener);
+        ((FileActivity)getActivity()).addDrawerListener(mMultiChoiceModeListener);
     }
-    setMultiChoiceModeListener(mMultiChoiceModeListener);
-    ((FileActivity)getActivity()).addDrawerListener(mMultiChoiceModeListener);
-}
 ```
 
 I added the log into code first as well, but this time I added two logs, one for entering this method, another one for exactly triggering line 535. This method was mainly for setting the choice modal for click and long click. I guess this is kind of initialize method for the main page, so I tried to go to other pages like setting page and then go back to main page. 
@@ -44,25 +44,27 @@ But why I also mentioned line 252 in this block? That's because when I tried to 
 
 Line 252 is included in the method below.
 ```
-private void registerFabUploadListeners() {
-    Log.d("Tag", "Trigger: ----------registerFabUploadListeners---------- By Chance");
-    getFabUpload().setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
-            UploadFilesActivity.startUploadActivityForResult(getActivity(), ((FileActivity) getActivity())
-                    .getAccount(), FileDisplayActivity.REQUEST_CODE__SELECT_FILES_FROM_FILE_SYSTEM);
-            getFabMain().collapse();
-            recordMiniFabClick();
-        }
-    });
-    getFabUpload().setOnLongClickListener(new View.OnLongClickListener() {
-        @Override
-        public boolean onLongClick(View v) {
-            Toast.makeText(getActivity(), R.string.actionbar_upload, Toast.LENGTH_SHORT).show();
-            return true;
-        }
-    });
-}
+    private void registerFabUploadListeners() {
+        Log.d("Tag", "Trigger: ----------registerFabUploadListeners---------- By Chance");
+        getFabUpload().setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                UploadFilesActivity.startUploadActivityForResult(getActivity(), ((FileActivity) getActivity())
+                        .getAccount(), FileDisplayActivity.REQUEST_CODE__SELECT_FILES_FROM_FILE_SYSTEM);
+                getFabMain().collapse();
+                recordMiniFabClick();
+                Log.d("Tag", "Trigger: ----------onClickInRegisterFabUploadListeners---------- By Chance");
+            }
+        });
+
+        getFabUpload().setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                Toast.makeText(getActivity(), R.string.actionbar_upload, Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        });
+    }
 ```
 
 This method is about registering the listener for click and long click, so it is part of initialization. So both of the action below will trigger this line.
@@ -73,3 +75,45 @@ Select files and then rotate the screen -> trigger registerFabUploadListeners
 
 
 ## For line 574
+Line 574 is included in the method below.
+
+```
+    public int onBrowseUp() {
+        OCFile parentDir;
+        int moveCount = 0;
+        Log.d("Tag", "Trigger: ----------onBrowseUpOutside---------- By Tom");
+        if (mFile != null) {
+            FileDataStorageManager storageManager = mContainerActivity.getStorageManager();
+
+            String parentPath = null;
+            if (mFile.getParentId() != FileDataStorageManager.ROOT_PARENT_ID) {
+                Log.d("Tag", "Trigger: ----------onBrowseUp---------- By Tom");
+                parentPath = new File(mFile.getRemotePath()).getParent();
+                parentPath = parentPath.endsWith(OCFile.PATH_SEPARATOR) ? parentPath :
+                        parentPath + OCFile.PATH_SEPARATOR;
+                parentDir = storageManager.getFileByPath(parentPath);
+                moveCount++;
+            } else {
+                parentDir = storageManager.getFileByPath(OCFile.ROOT_PATH);
+            }
+            while (parentDir == null) {
+                parentPath = new File(parentPath).getParent();
+                parentPath = parentPath.endsWith(OCFile.PATH_SEPARATOR) ? parentPath :
+                        parentPath + OCFile.PATH_SEPARATOR;
+                parentDir = storageManager.getFileByPath(parentPath);
+                moveCount++;
+            }   // exit is granted because storageManager.getFileByPath("/") never returns null
+            mFile = parentDir;
+
+            listDirectory(mFile, MainApp.isOnlyOnDevice());
+
+            onRefresh(false);
+
+            // restore index and top position
+            restoreIndexAndTopPosition();
+
+        }   // else - should never happen now
+
+        return moveCount;
+    }
+```
