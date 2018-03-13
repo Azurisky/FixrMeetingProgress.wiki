@@ -117,3 +117,28 @@ Line 574 is included in the method below.
         return moveCount;
     }
 ```
+
+Actually, I think this method will be included in initialization part as well, but this method didn't get triggered when initializing. Instead, when I went into deeper folder and then went back , this method would be triggered, I'm not pretty sure why was this happened, but I still kind of solved this.
+
+`Click folder and then go back to main page -> trigger OnBrowseUp`
+
+
+## For line 523
+Line 523 is included in the method below.
+
+```
+    public void loadStateFrom(Bundle savedInstanceState) {
+        Log.d("Tag", "Trigger: ----------loadStateFromOutside---------- By Tom");
+        mActionModeClosedByDrawer = savedInstanceState.getBoolean(
+            KEY_ACTION_MODE_CLOSED_BY_DRAWER,
+            mActionModeClosedByDrawer
+        );
+        SparseBooleanArrayParcelable sbap = savedInstanceState.getParcelable(
+            KEY_SELECTION_WHEN_CLOSED_BY_DRAWER
+        );
+        if (sbap != null) {
+            mSelectionWhenActionModeClosedByDrawer = sbap.getSparseBooleanArray();
+            Log.d("Tag", "Trigger: ----------loadStateFrom---------- By Tom");
+        }
+    }
+```
