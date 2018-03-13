@@ -13,7 +13,7 @@ Line 168 is included in the method below.
 First, I added a log message to know if this line was triggered. Then I looked into the code, realized that this function was mainly for free the app, mostly was triggered when the page was destroyed or the file was detached. So I tried some action would cause similar things, like select some items first, trying to move them and cancel this whole action, this line will be trigger in this situation.
 
 
-`Select some files and copy or move and then cancel this avtion -> trigger OnDetach`
+`Select some files and copy or move and then cancel this action -> trigger OnDetach`
 
 
 ## For line 535 and 252
@@ -25,7 +25,7 @@ Line 535 is included in the method below.
         mMultiChoiceModeListener = new MultiChoiceModeListener();
         if (savedInstanceState != null) {
             mMultiChoiceModeListener.loadStateFrom(savedInstanceState);
-            Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");
+            Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");    //Line 535
         }
         setMultiChoiceModeListener(mMultiChoiceModeListener);
         ((FileActivity)getActivity()).addDrawerListener(mMultiChoiceModeListener);
@@ -45,7 +45,7 @@ But why I also mentioned line 252 in this block? That's because when I tried to 
 Line 252 is included in the method below.
 ```
     private void registerFabUploadListeners() {
-        Log.d("Tag", "Trigger: ----------registerFabUploadListeners---------- By Chance");
+        Log.d("Tag", "Trigger: ----------registerFabUploadListeners---------- By Chance");    //Line 252
         getFabUpload().setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -53,7 +53,7 @@ Line 252 is included in the method below.
                         .getAccount(), FileDisplayActivity.REQUEST_CODE__SELECT_FILES_FROM_FILE_SYSTEM);
                 getFabMain().collapse();
                 recordMiniFabClick();
-                Log.d("Tag", "Trigger: ----------onClickInRegisterFabUploadListeners---------- By Chance");
+                Log.d("Tag", "Trigger: ----------onClickInRegisterFabUploadListeners---------- By Chi");
             }
         });
 
@@ -87,7 +87,7 @@ Line 574 is included in the method below.
 
             String parentPath = null;
             if (mFile.getParentId() != FileDataStorageManager.ROOT_PARENT_ID) {
-                Log.d("Tag", "Trigger: ----------onBrowseUp---------- By Tom");
+                Log.d("Tag", "Trigger: ----------onBrowseUp---------- By Tom");    //Line 574
                 parentPath = new File(mFile.getRemotePath()).getParent();
                 parentPath = parentPath.endsWith(OCFile.PATH_SEPARATOR) ? parentPath :
                         parentPath + OCFile.PATH_SEPARATOR;
@@ -138,7 +138,9 @@ Line 523 is included in the method below.
         );
         if (sbap != null) {
             mSelectionWhenActionModeClosedByDrawer = sbap.getSparseBooleanArray();
-            Log.d("Tag", "Trigger: ----------loadStateFrom---------- By Tom");
+            Log.d("Tag", "Trigger: ----------loadStateFrom---------- By Tom");    //Line 523
         }
     }
 ```
+
+Actually, this method will be triggered when we do `Select files and then rotate the screen`. But it will only trigger the outside log, but not the inside log which was exactly line 523. The reason should be `sbap == null` will be true when I rotated the screen and the page was reset. However, I couldn't find a way to keep sbap when resetting, I didn't know a lot about "Sparse Boolean Array Parcelable" as well, which was the key to trigger this line. So I'm still trying this now.
