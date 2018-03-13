@@ -20,16 +20,16 @@ First, I added a log message to know if this line was triggered. Then I looked i
 Line 535 is included in the method below.
 ```
 private void setChoiceModeAsMultipleModal(Bundle savedInstanceState) {
-        Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModalOutside---------- By Tom");
-        setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
-        mMultiChoiceModeListener = new MultiChoiceModeListener();
-        if (savedInstanceState != null) {
-            mMultiChoiceModeListener.loadStateFrom(savedInstanceState);
-            Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");
-        }
-        setMultiChoiceModeListener(mMultiChoiceModeListener);
-        ((FileActivity)getActivity()).addDrawerListener(mMultiChoiceModeListener);
+    Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModalOutside---------- By Tom");
+    setChoiceMode(ListView.CHOICE_MODE_MULTIPLE_MODAL);
+    mMultiChoiceModeListener = new MultiChoiceModeListener();
+    if (savedInstanceState != null) {
+        mMultiChoiceModeListener.loadStateFrom(savedInstanceState);
+        Log.d("Tag", "Trigger: ----------setChoiceModeAsMultipleModal---------- By Tom");
     }
+    setMultiChoiceModeListener(mMultiChoiceModeListener);
+    ((FileActivity)getActivity()).addDrawerListener(mMultiChoiceModeListener);
+}
 ```
 
 I added the log into code first as well, but this time I added two logs, one for entering this method, another one for exactly triggering line 535. This method was mainly for setting the choice modal for click and long click. I guess this is kind of initialize method for the main page, so I tried to go to other pages like setting page and then go back to main page. 
@@ -39,3 +39,31 @@ I added the log into code first as well, but this time I added two logs, one for
 For this action, it will only trigger the log outside but not the exactly line 535. Because if we want to trigger line 535, `savedInstanceState != null` should be true. After this, I tried to select  some files and rotate the screen, in this situation, `savedInstanceState != null` will be true and we can reset the main page because we needed to adjust the screen after rotated.
 
 `Select files and then rotate the screen -> trigger line 535`
+
+But why I also mentioned line 252 in this block? That's because when I tried to trigger line 535, I triggered line 252 as well. In my understand, line 252 was for initializing too, so when I triggered line 535, I tried to do some actions would reset the page, and then line 252 which is part of initializing was triggered too.
+
+Line 252 is included in the method below.
+```
+private void registerFabUploadListeners() {
+    Log.d("Tag", "Trigger: ----------registerFabUploadListeners---------- By Chance");
+    getFabUpload().setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            UploadFilesActivity.startUploadActivityForResult(getActivity(), ((FileActivity) getActivity())
+                    .getAccount(), FileDisplayActivity.REQUEST_CODE__SELECT_FILES_FROM_FILE_SYSTEM);
+            getFabMain().collapse();
+            recordMiniFabClick();
+            Log.d("Tag", "Trigger: ----------onClickInRegisterFabUploadListeners---------- By Chi");
+        }
+    });
+    getFabUpload().setOnLongClickListener(new View.OnLongClickListener() {
+        @Override
+        public boolean onLongClick(View v) {
+            Toast.makeText(getActivity(), R.string.actionbar_upload, Toast.LENGTH_SHORT).show();
+            return true;
+        }
+    });
+}
+```
+
+This method is about registering the listener for click and long click, so it is part of initialization.
