@@ -67,8 +67,9 @@ private void registerFabUploadListeners() {
 
 This method is about registering the listener for click and long click, so it is part of initialization. So both of the action below will trigger this line.
 
-`Go to setting page and then go back to main page -> trigger registerFabUploadListeners`
-`Select files and then rotate the screen -> trigger registerFabUploadListeners`
+`Go to setting page and then go back to main page -> trigger registerFabUploadListeners
+
+Select files and then rotate the screen -> trigger registerFabUploadListeners`
 
 
 ## For line 574
