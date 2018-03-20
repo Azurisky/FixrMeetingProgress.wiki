@@ -8,6 +8,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
  - operarions/RefreshFolderOperation.java    -> line 252
  - syncadapter/FileSyncAdapter.java          -> line 143
  - utils/MimeTypeUtil.java                   -> line 99
+ - MainApp.java                              -> line 255
 
 ## For line 99 in utils/MimeTypeUtil.java
 ```
@@ -26,4 +27,20 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - First thought: Click on the folder.
 - Suddenly trigger when opening a page with folder inside -> Done!
 
- 
+
+# For line 252 in operarions/RefreshFolderOperation.java
+```
+    private void updateUserProfile() {
+        GetUserProfileOperation update = new GetUserProfileOperation();
+        RemoteOperationResult result = update.execute(mStorageManager, mContext);
+        if (!result.isSuccess()) {
+            Log_OC.w(TAG, "Couldn't update user profile from server");
+        } else {
+            Log.d("Tag", "Trigger: ----------updateUserProfile---------- By Chi");
+            Log_OC.i(TAG, "Got display name: " + result.getData().get(0));
+        }
+    }
+```
+
+- First thought: Every time you try to log in should trigger this method. -> Correct! I will trigger this method every time I log in.
+- After a while, I found that every time I go to main page, I'll trigger this method, not only when I logged in.
