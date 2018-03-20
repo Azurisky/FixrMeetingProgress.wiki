@@ -127,7 +127,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - First thought: Change some setting in Account -> Wrong. When will we need to check app's version?
 - Next: Maybe I should reinstall the app -> Wrong. When should we need the authentication? -> google when situation will we need that.
 - Next: Maybe I should try to access app from outside, like share some items into nextcloud -> Correct!
-- Key move to trigger this method: Reinstall the app.
+- Key move to trigger this method: Access app from outside.
 
 
 ## For line 627 in media/MediaService.java
