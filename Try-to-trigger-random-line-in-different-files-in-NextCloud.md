@@ -24,6 +24,6 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 ```
 
 - First thought: Click on the folder.
-- Suddenly trigger when opening a page with folder inside.
+- Suddenly trigger when opening a page with folder inside -> Done!
 
  
