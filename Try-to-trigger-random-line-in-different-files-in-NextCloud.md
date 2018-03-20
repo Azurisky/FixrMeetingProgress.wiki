@@ -22,3 +22,8 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         return R.drawable.ic_menu_archive;
     }
 ```
+
+- First thought: Click on the folder.
+- Suddenly trigger when opening a page with folder inside.
+
+ 
