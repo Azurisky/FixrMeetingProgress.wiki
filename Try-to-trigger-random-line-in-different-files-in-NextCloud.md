@@ -5,9 +5,9 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
  - datamodel/SyncedFolderProvider.java       -> line 132
  - files/InstantUploadBroadcastReceiver.java -> line 200
  - media/MediaService.java                   -> line 627
- - operarions/RefreshFolderOperation.java    -> line 250
+ - operarions/RefreshFolderOperation.java    -> line 250 -> Done!
  - syncadapter/FileSyncAdapter.java          -> line 143
- - utils/MimeTypeUtil.java                   -> line 99
+ - utils/MimeTypeUtil.java                   -> line 99 -> Done!
  - MainApp.java                              -> line 255
 
 ## For line 99 in utils/MimeTypeUtil.java
