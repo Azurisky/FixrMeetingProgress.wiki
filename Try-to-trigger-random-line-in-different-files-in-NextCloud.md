@@ -46,3 +46,56 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - First thought: Every time you try to log in should trigger this method. -> Correct! I will trigger this method every time I log in.
 - After a while, I found that every time I go to main page, I'll trigger this method, not only when I log in. So I guess that every time you enter main page, the app will ask server for new data.
 - Key move to trigger this method: Enter the main page.
+
+
+## For line 200 in files/InstantUploadBroadcastReceiver.java
+```
+    private void handleNewVideoAction(Context context, Intent intent) {
+        Cursor c = null;
+        String file_path = null;
+        String file_name = null;
+        String mime_type = null;
+        long date_taken = 0;
+
+        Log_OC.i(TAG, "New video received");
+
+        if (!PreferenceManager.instantVideoUploadEnabled(context)) {
+            Log_OC.d(TAG, "Instant video upload disabled, ignoring new video");
+            return;
+        }
+
+        Account account = AccountUtils.getCurrentOwnCloudAccount(context);
+        if (account == null) {
+            Log_OC.w(TAG, "No account found for instant upload, aborting");
+            return;
+        }
+
+        String[] CONTENT_PROJECTION = {Video.Media.DATA, Video.Media.DISPLAY_NAME, Video.Media.MIME_TYPE,
+                Video.Media.SIZE};
+        c = context.getContentResolver().query(intent.getData(), CONTENT_PROJECTION, null, null, null);
+        if (!c.moveToFirst()) {
+            Log_OC.e(TAG, "Couldn't resolve given uri: " + intent.getDataString());
+            return;
+        }
+        Log.d("Tag", "Trigger: ----------handleNewVideoAction---------- By Chi");
+        file_path = c.getString(c.getColumnIndex(Video.Media.DATA));
+        file_name = c.getString(c.getColumnIndex(Video.Media.DISPLAY_NAME));
+        mime_type = c.getString(c.getColumnIndex(Video.Media.MIME_TYPE));
+        c.close();
+        date_taken = System.currentTimeMillis();
+        Log_OC.d(TAG, file_path + "");
+
+        int behaviour = getUploadBehaviour(context);
+        FileUploader.UploadRequester requester = new FileUploader.UploadRequester();
+        requester.uploadNewFile(
+                context,
+                account,
+                file_path,
+                FileStorageUtils.getInstantVideoUploadFilePath(context, file_name, date_taken),
+                behaviour,
+                mime_type,
+                true,           // create parent folder if not existent
+                UploadFileOperation.CREATED_AS_INSTANT_VIDEO
+        );
+    }
+```
