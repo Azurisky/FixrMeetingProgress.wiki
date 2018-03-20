@@ -26,6 +26,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 
 - First thought: Click on the folder.
 - Suddenly trigger when opening a page with folder inside -> Done!
+- Key move to trigger this method: Open a page with folder.
 
 
 # For line 252 in operarions/RefreshFolderOperation.java
@@ -43,4 +44,5 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 ```
 
 - First thought: Every time you try to log in should trigger this method. -> Correct! I will trigger this method every time I log in.
-- After a while, I found that every time I go to main page, I'll trigger this method, not only when I logged in.
+- After a while, I found that every time I go to main page, I'll trigger this method, not only when I log in. So I guess that every time you enter main page, the app will ask server for new data.
+- Key move to trigger this method: Enter the main page.
