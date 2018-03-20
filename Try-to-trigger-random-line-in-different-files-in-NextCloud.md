@@ -128,3 +128,69 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - Next: Maybe I should reinstall the app -> Wrong. When should we need the authentication? -> google when situation will we need that.
 - Next: Maybe I should try to access app from outside, like share some items into nextcloud -> Correct!
 - Key move to trigger this method: Reinstall the app.
+
+
+## For line 627 in media/MediaService.java
+```
+    public void onAudioFocusChange(int focusChange) {
+        if (focusChange > 0) {
+            // focus gain; check AudioManager.AUDIOFOCUS_* values
+            mAudioFocus = AudioFocus.FOCUS;
+            // restart media player with new focus settings
+            if (mState == State.PLAYING) {
+                configAndStartMediaPlayer();
+            }
+        Log.d("Tag", "Trigger: ----------onAudioFocusChange---------- By Chi");
+        } else if (focusChange < 0) {
+            // focus loss; check AudioManager.AUDIOFOCUS_* values
+            boolean canDuck = AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK == focusChange;
+                mAudioFocus = canDuck ? AudioFocus.NO_FOCUS_CAN_DUCK : AudioFocus.NO_FOCUS;
+                // start/restart/pause media player with new focus settings
+                if (mPlayer != null && mPlayer.isPlaying()) {
+                    configAndStartMediaPlayer();
+                }
+        }
+        
+    }
+```
+- First thought: Rotate the screen when playing video -> Wrong. How can I change the focus?
+- Next: Try to interrupt the video -> Wrong. What is AudioManager for? -> google.
+
+
+## For line 132 in datamodel/SyncedFolderProvider.java
+```
+    public int updateFolderSyncEnabled(long id, Boolean enabled) {
+        ...
+        int result = 0;
+        Cursor cursor = mContentResolver.query(
+                ProviderMeta.ProviderTableMeta.CONTENT_URI_SYNCED_FOLDERS,
+                null,
+                ProviderMeta.ProviderTableMeta._ID + "=?",
+                new String[]{String.valueOf(id)},
+                null
+        );
+        Log.d("Tag", "Trigger: ----------updateFolderSyncEnabled---------- By Chi");
+        if (cursor != null && cursor.getCount() == 1) {
+            while (cursor.moveToNext()) {
+                // read sync folder object and update
+                SyncedFolder syncedFolder = createSyncedFolderFromCursor(cursor);
+                ...
+        }
+        return result;
+    }
+```
+- First thought: Upload a folder. 
+
+
+## For line 143 in syncadapter/FileSyncAdapter.java
+```
+    public synchronized void onPerformSync(Account account, Bundle extras,
+            String authority, ContentProviderClient providerClient,
+            SyncResult syncResult) {
+        Log.d("Tag", "Trigger: ----------onPerformSync---------- By Chi");
+        mCancellation = false;
+        /* When 'true' the process was requested by the user through the user interface;
+       when 'false', it was requested automatically by the system */
+        ...
+    }
+```
