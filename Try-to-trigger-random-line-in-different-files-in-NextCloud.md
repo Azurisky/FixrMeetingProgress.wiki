@@ -72,7 +72,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         );
     }
 ```
-- First thought: Upload a new video -> Meet some problems with upload the video -> skip for a while -> realize how to upload the video -> Correct!
+- First thought: Upload a new video -> Meet some problems with upload the video -> skip for a while ->google it and then realize how to upload the video -> Correct!
 - Key move to trigger this method: Upload a new video.
 
 ## For line 255 in MainApp.java
@@ -99,7 +99,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
     }
 ```
 - First thought: I should trigger this method when I tried to log in -> Wrong. When will I need to assign a user agent?
-- Next: Maybe try to reopen the app -> Wrong. What is a user agent?
+- Next: Maybe try to reopen the app -> Wrong. What is a user agent? -> google about the user agent.
 - Next: Maybe I need to reinstall the app -> Correct!
 - Key move to trigger this method: Reinstall the app.
 
@@ -125,6 +125,6 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
     }
 ```
 - First thought: Change some setting in Account -> Wrong. When will we need to check app's version?
-- Next: Maybe I should reinstall the app -> Wrong. When should we need the authentication?
+- Next: Maybe I should reinstall the app -> Wrong. When should we need the authentication? -> google when situation will we need that.
 - Next: Maybe I should try to access app from outside, like share some items into nextcloud -> Correct!
 - Key move to trigger this method: Reinstall the app.
