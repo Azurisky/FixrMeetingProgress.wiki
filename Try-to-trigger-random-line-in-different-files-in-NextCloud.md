@@ -8,7 +8,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
  - operarions/RefreshFolderOperation.java    -> line 250 :white_check_mark:
  - syncadapter/FileSyncAdapter.java          -> line 143
  - utils/MimeTypeUtil.java                   -> line 99 :white_check_mark:
- - MainApp.java                              -> line 255
+ - MainApp.java                              -> line 255 :white_check_mark:
 
 ## For line 99 in utils/MimeTypeUtil.java
 ```
