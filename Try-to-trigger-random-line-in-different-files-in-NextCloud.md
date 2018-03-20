@@ -29,7 +29,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - Key move to trigger this method: Open a page with folder.
 
 
-# For line 252 in operarions/RefreshFolderOperation.java
+## For line 252 in operarions/RefreshFolderOperation.java
 ```
     private void updateUserProfile() {
         GetUserProfileOperation update = new GetUserProfileOperation();
