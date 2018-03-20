@@ -101,3 +101,25 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - Next: Maybe try to reopen the app -> Wrong! What is a user agent?
 - Next: Maybe I need to reinstall the app -> Correct!
 - Key move to trigger this method: Reinstall the app.
+
+
+## For line 2206 in authentication/AccountUtils.java 
+```
+    public static void updateAccountVersion(Context context) {
+        Account currentAccount = AccountUtils.getCurrentOwnCloudAccount(context);
+        AccountManager accountMgr = AccountManager.get(context);
+
+        if ( currentAccount != null ) {
+            String currentAccountVersion = accountMgr.getUserData(currentAccount, Constants.KEY_OC_ACCOUNT_VERSION);
+            Log.d("Tag", "Trigger: ----------updateAccountVersion---------- By Chi");
+            if (currentAccountVersion == null) {
+                Log_OC.i(TAG, "Upgrading accounts to account version #" + ACCOUNT_VERSION);
+                Account[] ocAccounts = accountMgr.getAccountsByType(MainApp.getAccountType());
+                String serverUrl, username, newAccountName, password;
+                Account newAccount;
+                ...
+                }
+            }
+        }
+    }
+```
