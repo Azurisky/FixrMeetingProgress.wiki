@@ -73,3 +73,28 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
     }
 ```
 - First thought: Upload a new video. -> Meet some problems with upload the video. -> skip for now.
+
+## For line 255 in MainApp.java
+```
+    public static String getUserAgent() {
+        Log.d("Tag", "Trigger: ----------getUserAgent---------- By Chi");
+        String appString = getAppContext().getResources().getString(R.string.user_agent);
+        String packageName = getAppContext().getPackageName();
+        String version = "";
+
+        PackageInfo pInfo = null;
+        try {
+            pInfo = getAppContext().getPackageManager().getPackageInfo(packageName, 0);
+            if (pInfo != null) {
+                version = pInfo.versionName;
+            }
+        } catch (PackageManager.NameNotFoundException e) {
+            Log_OC.e(TAG, "Trying to get packageName", e.getCause());
+        }
+
+        // Mozilla/5.0 (Android) ownCloud-android/1.7.0
+        String userAgent = String.format(appString, version);
+
+        return userAgent;
+    }
+```
