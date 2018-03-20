@@ -9,4 +9,16 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
  - syncadapter/FileSyncAdapter.java          -> line 143
  - utils/MimeTypeUtil.java                   -> line 99
 
+## For line 99 in utils/MimeTypeUtil.java
+```
+    public static int getFolderTypeIconId(boolean isSharedViaUsers, boolean isSharedViaLink) {
+        Log.d("Tag", "Trigger: ----------getFolderTypeIconId---------- By Chi");
+        if (isSharedViaLink) {
+            return R.drawable.folder_public;
+        } else if (isSharedViaUsers) {
+            return R.drawable.shared_with_me_folder;
+        }
 
+        return R.drawable.ic_menu_archive;
+    }
+```
