@@ -25,7 +25,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 ```
 
 - First thought: Click on the folder.
-- Suddenly trigger when opening a page with folder inside. -> Done!
+- Suddenly trigger when opening a page with folder inside -> :white_check_mark:!
 - Key move to trigger this method: Open a page with folder.
 
 
@@ -97,3 +97,4 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         return userAgent;
     }
 ```
+- First thought: I should trigger this method when I tried to log in. -> :white_cross_mark:
