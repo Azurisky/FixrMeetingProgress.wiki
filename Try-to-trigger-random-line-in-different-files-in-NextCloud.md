@@ -25,7 +25,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 ```
 
 - First thought: Click on the folder.
-- Suddenly trigger when opening a page with folder inside -> :white_check_mark:!
+- Suddenly trigger when opening a page with folder inside -> Done!
 - Key move to trigger this method: Open a page with folder.
 
 
@@ -43,7 +43,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
     }
 ```
 
-- First thought: Every time you try to log in should trigger this method. -> Correct! I will trigger this method every time I log in.
+- First thought: Every time you try to log in should trigger this method -> Correct! I will trigger this method every time I log in.
 - After a while, I found that every time I go to main page, I'll trigger this method, not only when I log in. So I guess that every time you enter main page, the app will ask server for new data.
 - Key move to trigger this method: Enter the main page.
 
@@ -72,7 +72,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         );
     }
 ```
-- First thought: Upload a new video. -> Meet some problems with upload the video. -> skip for now.
+- First thought: Upload a new video -> Meet some problems with upload the video -> skip for now.
 
 ## For line 255 in MainApp.java
 ```
@@ -97,4 +97,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         return userAgent;
     }
 ```
-- First thought: I should trigger this method when I tried to log in. -> :white_cross_mark:
+- First thought: I should trigger this method when I tried to log in -> Wrong! When will I need to assign a user agent?
+- Next: Maybe try to reopen the app -> Wrong! What is a user agent?
+- Next: Maybe I need to reinstall the app -> Correct!
+- Key move to trigger this method: Reinstall the app.
