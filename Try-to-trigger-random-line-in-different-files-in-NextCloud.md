@@ -179,7 +179,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         return result;
     }
 ```
-- First thought: Upload a folder. 
+- First thought: Upload a folder -> Don't know how to upload a folder -> skip for now.
 
 
 ## For line 143 in syncadapter/FileSyncAdapter.java
@@ -194,3 +194,4 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
         ...
     }
 ```
+- First thought: Cause some async things inside, like rotate or pop out when watch video -> Wrong. 
