@@ -5,7 +5,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
  - datamodel/SyncedFolderProvider.java       -> line 132
  - files/InstantUploadBroadcastReceiver.java -> line 200
  - media/MediaService.java                   -> line 627
- - operarions/RefreshFolderOperation.java    -> line 252
+ - operarions/RefreshFolderOperation.java    -> line 250
  - syncadapter/FileSyncAdapter.java          -> line 143
  - utils/MimeTypeUtil.java                   -> line 99
  - MainApp.java                              -> line 255
@@ -29,7 +29,7 @@ First, there are "authentication", "datamodel", "datastorage", "db", "features",
 - Key move to trigger this method: Open a page with folder.
 
 
-## For line 252 in operarions/RefreshFolderOperation.java
+## For line 250 in operarions/RefreshFolderOperation.java
 ```
     private void updateUserProfile() {
         GetUserProfileOperation update = new GetUserProfileOperation();
