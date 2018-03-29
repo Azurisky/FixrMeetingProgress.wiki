@@ -1,5 +1,16 @@
 # Write the ChimpCheck script for triggering previous specific lines
 
+## For line in "ui/fragment/OCFileListFragment.java"
+[Here](https://github.com/cuplv/ChimpCheck-Examples/blob/master/real-apps/NextCloud_Real/NextCloud_Android/src/com/owncloud/android/ui/fragment/OCFileListFragment.java) is the link to code. 
+
+- line 168 -> Select some files and copy or move and then cancel this action
+- line 535 and 252 -> Select files and then rotate the screen
+- line 574 -> Click folder and then go back to main page
+
+## For line in "utils/MimeTypeUtil.java"
+[Here](https://github.com/cuplv/ChimpCheck-Examples/blob/master/real-apps/NextCloud_Real/NextCloud_Android/src/com/owncloud/android/utils/MimeTypeUtil.java) is the link to code. 
+
+- line 99 -> Open a page with folder
 
 
 # Trigger the line which failed last time by different strategy 
