@@ -1,0 +1,9 @@
+# Write the ChimpCheck script for triggering previous specific lines
+
+
+
+# Trigger the line which failed last time by different strategy 
+
+
+
+# Summarize the action using when triggering these lines 
